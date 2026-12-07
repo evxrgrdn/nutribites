@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FF6B2C">
-  <meta name="description" content="NutriBites: game edukasi gizi seimbang dan pangan lokal untuk siswa SMP.">
-  <title>NutriBites — Pangan Lokal SMP</title>
+  <meta name="description" content="NutriBites: game edukasi gizi seimbang dan pangan lokal untuk remaja.">
+  <title>NutriBites — Pangan Lokal Remaja</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23FF6B2C'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E🍽️%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
@@ -76,7 +76,9 @@
     .pop { animation: pop 220ms cubic-bezier(0.2, 0, 0, 1); }
     @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
     .bob { animation: bob 1.8s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .bob { animation: none; } .pop { animation: none; } .arcade-press { transition: none; } }
+    @keyframes shake { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-6px) } 40% { transform: translateX(5px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
+    .shake { animation: shake 400ms ease-in-out; }
+    @media (prefers-reduced-motion: reduce) { .shake { animation: none; } .bob { animation: none; } .pop { animation: none; } .arcade-press { transition: none; } }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body">
@@ -91,9 +93,9 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-on-surface leading-none">NutriBites</h1>
-              <span class="hidden lg:inline font-label text-label-sm px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-ink">Edisi SMP</span>
+              <span class="hidden lg:inline font-label text-label-sm px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-ink">Edisi Remaja</span>
             </div>
-            <span class="lg:hidden font-label text-label-sm text-on-surface-variant">Pangan Lokal SMP</span>
+            <span class="lg:hidden font-label text-label-sm text-on-surface-variant">Pangan Lokal Remaja</span>
             <p class="hidden lg:block font-body text-body-md text-on-surface-variant">Katalog Pangan Lokal &amp; Edukasi Gizi Seimbang</p>
           </div>
         </div>
@@ -116,7 +118,7 @@
     <main id="view" tabindex="-1" class="px-4 py-4 flex flex-col gap-4 flex-1 outline-none pb-28 lg:px-0 lg:py-0 lg:pb-0 lg:gap-gutter-lg"></main>
 
     <footer class="px-4 pb-24 pt-2 text-center lg:pb-4">
-      <p class="font-label text-label-sm text-on-surface-variant">Media edukasi literasi gizi untuk siswa SMP, bukan pengganti konsultasi dokter/ahli gizi.</p>
+      <p class="font-label text-label-sm text-on-surface-variant">Media edukasi literasi gizi untuk remaja, bukan pengganti konsultasi dokter/ahli gizi.</p>
     </footer>
   </div>
 

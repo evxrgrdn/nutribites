@@ -42,7 +42,7 @@
         { label: 'Kaya Serat (≥ 8g)', ok: (t) => t.serat >= 8, now: (t) => `${fmt1(t.serat)}g` },
         { label: 'Skor Gizi ≥ 85', ok: (t) => t.skor >= 85, now: (t) => `${t.skor}` },
       ] },
-    { id: 3, tag: 'Ekskul & Olahraga', title: 'Anak SMP Aktif Ekskul', icon: 'local_fire_department', chip: 'bg-surface-variant text-on-surface-variant', iconCls: 'text-primary',
+    { id: 3, tag: 'Ekskul & Olahraga', title: 'Remaja Aktif Ekskul', icon: 'local_fire_department', chip: 'bg-surface-variant text-on-surface-variant', iconCls: 'text-primary',
       desc: 'Setelah latihan basket atau pramuka, tubuh butuh pemulihan otot, energi cukup, dan hidrasi air putih yang optimal.',
       rules: [
         { label: 'Energi 500 – 700 kkal', ok: (t) => t.kcal >= 500 && t.kcal <= 700, now: (t) => `${t.kcal} kkal` },
@@ -314,7 +314,7 @@
 
       <div class="grid gap-4 lg:grid-cols-2 lg:gap-gutter-lg">
         <section aria-label="Simulator Hidrasi dan Energi" class="${panel} flex flex-col gap-4">
-          <header><h3 class="font-title text-title-lg lg:text-headline-md">2. Hidrasi &amp; Energi</h3><p class="font-body text-body-md text-on-surface-variant">Estimasi kebutuhan cairan &amp; kalori harian anak SMP (perkiraan kasar, bukan hasil pemeriksaan).</p></header>
+          <header><h3 class="font-title text-title-lg lg:text-headline-md">2. Hidrasi &amp; Energi</h3><p class="font-body text-body-md text-on-surface-variant">Estimasi kebutuhan cairan &amp; kalori harian remaja (perkiraan kasar, bukan hasil pemeriksaan).</p></header>
           ${rangeRow('Berat Badan', 'val-bb', 'bb', 30, 85, 1, 'Berat badan dalam kg')}
           ${rangeRow('Durasi Olahraga / Ekskul', 'val-sport', 'sport', 0, 120, 15, 'Durasi olahraga harian')}
           <div><span class="font-label text-label-lg block mb-1.5">Kondisi Suhu Lingkungan</span>
@@ -326,7 +326,7 @@
         </section>
 
         <section aria-label="Kurva Glikemik" class="${panel} flex flex-col gap-4">
-          <header class="flex flex-wrap items-start justify-between gap-2"><div><h3 class="font-title text-title-lg lg:text-headline-md">3. Kurva Glikemik (0–240 Menit)</h3><p class="font-body text-body-md text-on-surface-variant">Lihat bagaimana serat sayur menahan lonjakan gula darah.</p></div><span id="glikemik-status" class="font-label text-label-sm px-3 py-1 rounded-full border border-ink"></span></header>
+          <header class="flex flex-wrap items-start justify-between gap-2"><div><h3 class="font-title text-title-lg lg:text-headline-md">3. Kurva Glikemik (0–240 Menit)</h3><p class="font-body text-body-md text-on-surface-variant">Geser karbohidrat, serat, dan gula tambahan untuk melihat bentuk kurvanya (ilustrasi, bukan pengukuran).</p></div><span id="glikemik-status" class="font-label text-label-sm px-3 py-1 rounded-full border border-ink"></span></header>
           ${rangeRow('Karbohidrat', 'val-karbo', 'karbo', 50, 250, 10, 'Karbohidrat gram')}
           ${rangeRow('Proporsi Serat', 'val-serat', 'serat', 0, 50, 5, 'Proporsi sayur dan serat')}
           ${rangeRow('Gula Tambahan', 'val-gulaT', 'gulaT', 0, 50, 5, 'Gula tambahan gram')}
@@ -356,16 +356,17 @@
     document.querySelectorAll('.temp-btn').forEach((b) => { const on = +b.dataset.temp === L.temp; b.setAttribute('aria-pressed', on); b.className = `temp-btn min-h-10 rounded border-2 border-ink font-label text-label-sm ${on ? 'bg-ink text-on-primary' : 'bg-surface-container-low'}`; });
 
     set('val-karbo', `${L.karbo}g`); set('val-serat', `${L.serat}%`); set('val-gulaT', `${L.gulaT}g`);
-    const spike = Math.max(15, Math.min(55, 45 - L.serat * 0.6 + L.gulaT * 0.7)), peakY = Math.round(70 - spike);
-    $('glikemik-path').setAttribute('d', `M 20 68 Q 95 ${peakY}, 156 ${peakY + 6} T 345 64`);
-    const stable = L.serat >= 25 && L.gulaT <= 15;
+    const spike = Math.max(8, Math.min(55, 10 + L.karbo * 0.14 - L.serat * 0.5 + L.gulaT * 0.7));
+    const peakY = Math.round(68 - spike), dip = spike > 15 ? Math.min(14, (spike - 15) * 0.35) : 0;
+    $('glikemik-path').setAttribute('d', smooth([[20, 68], [80, peakY], [150, Math.round(peakY + (68 - peakY) * 0.45)], [240, Math.round(68 + dip)], [345, 66]]));
+    const stable = spike <= 30;
     const st = $('glikemik-status'); st.textContent = stable ? 'Kenyang Tahan Lama' : 'Rawan Sugar Crash';
     st.className = `font-label text-label-sm px-3 py-1 rounded-full border border-ink ${stable ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container'}`;
     const note = $('glikemik-note');
     note.className = `font-body text-body-md border-2 border-ink rounded p-3 ${stable ? 'bg-secondary-container' : 'bg-surface-variant'}`;
     note.innerHTML = stable
-      ? '<strong>Analisis Respons Glikemik:</strong> Proporsi sayur/serat yang cukup (≥25%) dan gula tambahan rendah memperlambat penyerapan glukosa, sehingga energi belajar stabil hingga 240 menit.'
-      : '<strong>Analisis Respons Glikemik:</strong> Serat rendah atau gula tambahan tinggi membuat gula darah naik cepat lalu turun (sugar crash), yang bisa bikin ngantuk di kelas. Tambah sayur, kurangi gula.';
+      ? '<strong>Analisis (ilustrasi):</strong> Jumlah karbohidrat yang wajar, serat yang cukup, dan gula tambahan rendah membuat gula darah naik perlahan sehingga energi belajar lebih stabil.'
+      : '<strong>Analisis (ilustrasi):</strong> Karbohidrat banyak, serat rendah, atau gula tambahan tinggi membuat gula darah naik cepat lalu turun (sugar crash), yang bisa bikin ngantuk. Sesuaikan porsi karbohidrat, tambah sayur, kurangi gula.';
   }
 
   /* =====================================================================
@@ -374,14 +375,14 @@
   const PILARS = {
     1: ['PILAR 1', 'Anekaragam Pangan', 'Pilar 1: Mengonsumsi Anekaragam Pangan', 'Terapkan aturan Isi Piringku: padukan makanan pokok, lauk hewani & nabati, sayuran berwarna, dan buah-buahan setiap kali makan, serta batasi Gula (4 sdm), Garam (1 sdt), dan Lemak (5 sdm).'],
     2: ['PILAR 2', 'Perilaku Hidup Bersih', 'Pilar 2: Membiasakan Perilaku Hidup Bersih', 'Cuci tangan pakai sabun dengan air mengalir sebelum makan dan setelah buang air agar tubuh terhindar dari diare dan infeksi yang mengganggu penyerapan gizi.'],
-    3: ['PILAR 3', 'Aktivitas Fisik', 'Pilar 3: Melakukan Aktivitas Fisik', 'Siswa SMP dianjurkan aktif bergerak minimal 60 menit/hari (seperti jalan kaki, bersepeda, atau ekskul olahraga) untuk menjaga kebugaran dan metabolisme.'],
+    3: ['PILAR 3', 'Aktivitas Fisik', 'Pilar 3: Melakukan Aktivitas Fisik', 'Remaja dianjurkan aktif bergerak minimal 60 menit/hari (seperti jalan kaki, bersepeda, atau ekskul olahraga) untuk menjaga kebugaran dan metabolisme.'],
     4: ['PILAR 4', 'Pantau Berat Badan', 'Pilar 4: Memantau Berat Badan Normal', 'Cek berat dan tinggi badan secara berkala di UKS sekolah untuk memastikan pertumbuhan remaja berjalan sehat sesuai kurva IMT/U.'],
   };
   const MITOS = [
     ['Makan malam di atas jam 7 malam pasti langsung bikin gemuk.', 'Kenaikan berat badan dipengaruhi total kalori harian yang berlebih, bukan jam makan semata.'],
     ['Gula aren dan madu boleh dikonsumsi bebas karena alami.', 'Keduanya tetap dihitung sebagai gula tambahan dalam batas maksimal 50g/hari.'],
     ['Minum air es setelah makan membekukan lemak di dalam perut.', 'Tubuh menghangatkan air ke 37°C dengan cepat; lemak dicerna oleh enzim pencernaan.'],
-    ['Melewatkan sarapan adalah cara paling efektif menurunkan berat badan.', 'Melewatkan sarapan justru membuat siswa SMP sulit fokus di kelas dan makan berlebih saat siang.'],
+    ['Melewatkan sarapan adalah cara paling efektif menurunkan berat badan.', 'Melewatkan sarapan justru membuat remaja sulit fokus di kelas dan makan berlebih saat siang.'],
     ['Makanan yang tidak terasa asin pasti rendah garam (natrium).', 'Roti, saus, dan camilan manis sering mengandung natrium tersembunyi.'],
     ['Nasi putih harus dihindari total agar pola makan menjadi sehat.', 'Nasi putih aman dikonsumsi dalam porsi seimbang (sekitar 1/3 piring) bersama lauk dan sayur berserat.'],
   ];
@@ -402,7 +403,7 @@
     $('view').innerHTML = `
       <aside class="rounded bg-primary-container text-on-primary-container border-2 border-ink arcade-shadow p-3 lg:p-4 flex items-start gap-2.5">
         <span class="material-symbols-outlined text-2xl shrink-0" aria-hidden="true">warning</span>
-        <div><span class="font-label text-label-sm block">PENAFIAN MEDIS</span><p class="font-body text-body-md">NutriBites dirancang murni sebagai media edukasi literasi gizi untuk siswa SMP. Bukan alat diagnosis medis atau pengganti konsultasi dokter/ahli gizi.</p></div></aside>
+        <div><span class="font-label text-label-sm block">PENAFIAN MEDIS</span><p class="font-body text-body-md">NutriBites dirancang murni sebagai media edukasi literasi gizi untuk remaja. Bukan alat diagnosis medis atau pengganti konsultasi dokter/ahli gizi.</p></div></aside>
 
       <section aria-label="4 Pilar Gizi Seimbang" class="${panel} flex flex-col gap-3">
         <header class="flex flex-col gap-0.5 lg:flex-row lg:items-end lg:justify-between"><div><span class="font-label text-label-sm text-secondary">MODUL 1 • PEDOMAN GIZI SEIMBANG (PMK NO. 41/2014)</span><h2 class="font-headline text-headline-md">4 Pilar Gizi Seimbang</h2></div><span class="font-label text-label-sm text-on-surface-variant">Ketuk pilar untuk lihat contoh praktik</span></header>
