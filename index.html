@@ -70,7 +70,7 @@
     .arcade-press { transition: transform 100ms ease-out, box-shadow 100ms ease-out; }
     .arcade-press:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1B1C19; }
     button:disabled { cursor: not-allowed; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #006685; outline-offset: 2px; }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [role="button"]:focus-visible { outline: 3px solid #006685; outline-offset: 2px; }
     input[type=range] { width: 100%; }
     @keyframes pop { 0% { transform: scale(.96); opacity: .5 } 100% { transform: scale(1); opacity: 1 } }
     .pop { animation: pop 220ms cubic-bezier(0.2, 0, 0, 1); }
@@ -101,7 +101,8 @@
         </div>
       </div>
 
-      <nav aria-label="Menu utama" class="grid grid-cols-4 gap-1.5 lg:flex lg:flex-wrap lg:items-center lg:gap-gutter-sm">
+      <nav aria-label="Menu utama" class="grid grid-cols-5 gap-1 lg:flex lg:flex-wrap lg:items-center lg:gap-gutter-sm">
+        <a href="#beranda" data-route="beranda" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">home</span><span>Beranda</span></a>
         <a href="#simulator" data-route="simulator" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">pie_chart</span><span class="lg:hidden">Simulator</span><span class="hidden lg:inline">Simulator Piring</span></a>
         <a href="#takaran" data-route="takaran" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">tune</span><span class="lg:hidden">Takaran</span><span class="hidden lg:inline">Lab Takaran</span></a>
         <a href="#tantangan" data-route="tantangan" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">emoji_events</span><span class="lg:hidden">Tantangan</span><span class="hidden lg:inline">Mode Tantangan</span></a>
@@ -118,5 +119,6 @@
 
   <noscript><p style="padding:16px">NutriBites membutuhkan JavaScript untuk berjalan.</p></noscript>
   <script src="app.js"></script>
+  <script src="features.js"></script>
 </body>
 </html>

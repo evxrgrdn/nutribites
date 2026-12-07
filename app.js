@@ -64,19 +64,19 @@
 
   /* ---------- State ---------- */
   const state = {
-    plate: { nasi_putih: 1, tempe_goreng: 1, sayur_bayam: 1, pisang: 1 },
-    water: 1, cat: 'all', q: '', challenge: null,
+    plate: {},
+    water: 0, cat: 'all', q: '',
     lab: { gula: 25, garam: 3, lemak: 35, bb: 45, sport: 30, temp: 200, karbo: 150, serat: 35, gulaT: 5 },
     pilar: 1, mitos: [], resetArmed: false,
   };
   const LAB_DEFAULT = Object.assign({}, state.lab);
 
   /* ---------- Perhitungan ---------- */
-  function calc() {
+  function calc(plate = state.plate, water = state.water) {
     const t = { harga: 0, kcal: 0, karbo: 0, protein: 0, lemak: 0, serat: 0, gula: 0, garam: 0 };
     const c = { pokok: 0, lauk: 0, sayur: 0, buah: 0 };
     MENU.forEach((m) => {
-      const q = state.plate[m.id] || 0; if (!q) return;
+      const q = plate[m.id] || 0; if (!q) return;
       ['harga', 'kcal', 'karbo', 'protein', 'lemak', 'serat', 'gula', 'garam'].forEach((k) => { t[k] += m[k] * q; });
       if (c[m.cat] !== undefined) c[m.cat] += q;
     });
@@ -84,8 +84,8 @@
     const pct = {}; Object.keys(c).forEach((k) => { pct[k] = Math.round((c[k] / (total || 1)) * 100); });
     let skor = 0;
     if (c.pokok > 0) skor += 25; if (c.lauk > 0) skor += 25; if (c.sayur > 0) skor += 25; if (c.buah > 0) skor += 15;
-    if (state.water >= 1) skor += 10;
-    if ((state.plate.es_teh || 0) > 0) skor = Math.max(0, skor - 10);
+    if (total > 0 && water >= 1) skor += 10;
+    if ((plate.es_teh || 0) > 0) skor = Math.max(0, skor - 10);
     t.skor = skor; t.kcal = Math.round(t.kcal);
     return { t, c, pct, total, skor };
   }
@@ -123,7 +123,7 @@
   /* ---------- Komponen ---------- */
   const panel = 'rounded bg-surface-container-lowest border-2 border-ink arcade-shadow p-3.5 lg:p-5 lg:rounded-md';
   const navClass = {
-    base: 'nav-link arcade-press inline-flex items-center justify-center gap-1 min-h-10 px-2 py-1.5 rounded-full border-2 border-ink font-label text-label-sm lg:min-h-11 lg:px-4 lg:py-2 lg:gap-2 lg:text-label-lg lg:arcade-shadow-sm',
+    base: 'nav-link arcade-press inline-flex items-center justify-center gap-1 min-h-10 px-1 py-1.5 rounded-full border-2 border-ink font-label text-label-sm lg:min-h-11 lg:px-4 lg:py-2 lg:gap-2 lg:text-label-lg lg:arcade-shadow-sm',
     on: ' bg-ink text-on-primary', off: ' bg-surface-container-low text-on-surface',
   };
   const foodImg = (m, size) => `<img src="${m.img}" alt="" referrerpolicy="no-referrer" loading="lazy" data-emoji="${m.e}" class="${size} rounded object-cover border-2 border-ink shrink-0 bg-surface-container">`;
@@ -136,7 +136,6 @@
      ===================================================================== */
   function renderSimulator() {
     $('view').innerHTML = `
-      <div id="sim-challenge" class="empty:hidden"></div>
       <div class="grid gap-4 lg:grid-cols-[1.1fr_1fr_1fr] lg:gap-gutter-lg lg:items-start">
 
         <section aria-label="Visualisasi Isi Piringku" class="${panel} order-1 lg:order-2 flex flex-col gap-3 lg:gap-4">
@@ -267,20 +266,6 @@
       </div>`;
   }
 
-  function challengeHtml(r) {
-    const ch = CHALLENGES.find((c) => c.id === state.challenge); if (!ch) return '';
-    const res = ch.rules.map((ru) => ({ ru, ok: ru.ok(r.t, state.plate, state.water) }));
-    const won = res.every((x) => x.ok) && r.total > 0;
-    if (won && !persisted.done[ch.id]) { persisted.done[ch.id] = true; store.save(persisted); }
-    return `<section class="${won ? 'bg-secondary-container' : 'bg-surface-container-lowest'} rounded border-2 border-ink arcade-shadow p-3.5 lg:p-4 flex flex-col gap-2.5 pop" aria-label="Tantangan aktif">
-      <div class="flex items-center justify-between gap-2"><span class="font-label text-label-sm px-2.5 py-0.5 rounded-full border border-ink ${ch.chip}">Tantangan #${ch.id} • ${ch.tag}</span>
-        <button type="button" data-action="leave" class="font-label text-label-sm underline min-h-8 px-1">Keluar</button></div>
-      <h2 class="font-headline text-title-lg lg:text-headline-md">${won ? '🎉 Tantangan Berhasil!' : ch.title}</h2>
-      <ul class="grid gap-1 lg:grid-cols-3">${res.map(({ ru, ok }) => `<li class="flex items-center gap-1.5 font-body text-body-md"><span class="material-symbols-outlined text-base ${ok ? 'text-secondary' : 'text-outline'}" aria-hidden="true">${ok ? 'check_circle' : 'radio_button_unchecked'}</span><span>${ru.label} <span class="font-mono text-mono-sm text-on-surface-variant">(sekarang: ${ru.now(r.t, state.plate, state.water)})</span></span></li>`).join('')}</ul>
-      ${won ? `<a href="#tantangan" class="arcade-press self-start inline-flex items-center min-h-10 px-4 rounded bg-ink text-on-primary border-2 border-ink arcade-shadow-sm font-label text-label-lg">Pilih tantangan lain</a>` : ''}
-    </section>`;
-  }
-
   function updateSim(full) {
     const r = calc();
     if (full) { $('sim-chips').innerHTML = chipsHtml(); }
@@ -288,7 +273,6 @@
     $('sim-viz').innerHTML = vizHtml(r);
     $('sim-sum').innerHTML = sumHtml(r);
     $('sim-bar').innerHTML = barHtml(r);
-    $('sim-challenge').innerHTML = challengeHtml(r);
     document.querySelectorAll('[data-water-text]').forEach((el) => { el.textContent = `+1 Air (${state.water} gls)`; });
     updateScore(r.skor);
   }
@@ -389,33 +373,6 @@
   }
 
   /* =====================================================================
-     MODE TANTANGAN
-     ===================================================================== */
-  function renderTantangan() {
-    const doneN = CHALLENGES.filter((c) => persisted.done[c.id]).length;
-    $('view').innerHTML = `
-      <div class="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
-        <div><h2 class="font-headline text-headline-md lg:text-headline-lg">Mode Tantangan Gizi${''}</h2>
-          <p class="font-body text-body-md text-on-surface-variant lg:max-w-3xl">Pilih misi menu lokal sesuai budget dan target gizimu, lalu racik menunya di Simulator Piring!</p></div>
-        <span class="self-start font-mono text-mono-md px-3 py-1.5 rounded-full bg-ink text-on-primary border-2 border-ink">${doneN}/${CHALLENGES.length} selesai</span>
-      </div>
-      <div class="grid gap-4 lg:grid-cols-3 lg:gap-gutter-lg">
-        ${CHALLENGES.map((c) => `
-          <article class="${panel} flex flex-col gap-3 justify-between">
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center justify-between gap-2"><span class="font-label text-label-sm px-2.5 py-0.5 rounded-full border border-ink ${c.chip}">Tantangan #${c.id} • ${c.tag}</span><span class="material-symbols-outlined ${c.iconCls} text-xl" aria-hidden="true">${c.icon}</span></div>
-              <h3 class="font-headline text-title-lg lg:text-headline-md">${c.title}${persisted.done[c.id] ? ' <span class="font-label text-label-sm align-middle px-2 py-0.5 rounded-full bg-secondary-container border border-ink">Selesai ✓</span>' : ''}</h3>
-              <p class="font-body text-body-md text-on-surface-variant">${c.desc}</p>
-              <div><span class="font-label text-label-sm text-on-surface-variant">SYARAT KEMENANGAN:</span>
-                <ul class="flex flex-col gap-1 mt-1 font-body text-body-md">${c.rules.map((ru) => `<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-secondary text-base" aria-hidden="true">check_circle</span>${ru.label}</li>`).join('')}</ul></div>
-            </div>
-            <button type="button" data-action="start" data-id="${c.id}" class="arcade-press w-full inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2 rounded bg-ink text-on-primary border-2 border-ink arcade-shadow-sm font-label text-label-lg"><span class="material-symbols-outlined text-lg" aria-hidden="true">play_arrow</span>${persisted.done[c.id] ? 'Main Lagi' : 'Mulai Tantangan Ini'}</button>
-          </article>`).join('')}
-      </div>
-      <div><button type="button" data-action="reset-progress" class="arcade-press min-h-10 px-3 rounded border-2 border-ink font-label text-label-sm ${state.resetArmed ? 'bg-error-container' : 'bg-surface-container-low'}">${state.resetArmed ? 'Yakin? Ketuk lagi untuk hapus progres' : 'Reset progres tantangan'}</button></div>`;
-  }
-
-  /* =====================================================================
      MATERI GIZI
      ===================================================================== */
   const PILARS = {
@@ -480,7 +437,6 @@
   /* =====================================================================
      Aksi & routing
      ===================================================================== */
-  const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
   const actions = {
     cat(d) { state.cat = d.cat; $('sim-chips').innerHTML = chipsHtml(); $('sim-list').innerHTML = listHtml(); },
     qty(d) { state.plate[d.id] = Math.max(0, (state.plate[d.id] || 0) + Number(d.d)); updateSim(); },
@@ -492,16 +448,10 @@
       if (p.es_teh) { delete p.es_teh; state.water += 1; }
       updateSim();
     },
-    leave() { state.challenge = null; updateSim(); },
-    start(d) { state.challenge = Number(d.id); state.plate = {}; state.water = 0; go('#simulator'); },
     temp(d) { state.lab.temp = Number(d.temp); updateLab(); },
     'lab-reset'() { Object.assign(state.lab, LAB_DEFAULT); renderTakaran(); },
     pilar(d) { state.pilar = Number(d.k); $('pilar-region').innerHTML = pilarHtml(); },
     mitos(d) { state.mitos[d.i] = !state.mitos[d.i]; $('mitos-grid').innerHTML = mitosHtml(); },
-    'reset-progress'() {
-      if (!state.resetArmed) { state.resetArmed = true; renderTantangan(); return; }
-      state.resetArmed = false; persisted.done = {}; store.save(persisted); renderTantangan();
-    },
   };
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
@@ -523,12 +473,13 @@
     }
   }, true);
 
-  const routes = { simulator: renderSimulator, takaran: renderTakaran, tantangan: renderTantangan, materi: renderMateri };
-  const titles = { simulator: 'Simulator Piring', takaran: 'Lab Takaran', tantangan: 'Mode Tantangan', materi: 'Materi Gizi' };
+  /* Rute beranda & tantangan diisi oleh features.js; materi diperluas di sana. */
+  const routes = { simulator: renderSimulator, takaran: renderTakaran, materi: renderMateri };
+  const titles = { beranda: 'Beranda', simulator: 'Simulator Piring', takaran: 'Lab Takaran', tantangan: 'Tantangan Piring', materi: 'Materi Gizi' };
   function route() {
-    const name = (location.hash || '#simulator').slice(1);
-    const key = routes[name] ? name : 'simulator';
-    state.resetArmed = false;
+    const name = (location.hash || '#beranda').slice(1);
+    const key = routes[name] ? name : 'beranda';
+    if (!routes[key]) return;
     routes[key]();
     document.querySelectorAll('[data-route]').forEach((a) => {
       const on = a.dataset.route === key;
@@ -540,5 +491,5 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
-  route();
+  window.NB = { $, MENU, CHALLENGES, calc, persisted, store, formatRp, panel, routes, route };
 })();
