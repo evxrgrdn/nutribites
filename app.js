@@ -14,16 +14,6 @@
   const fmt1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
 
   /* ---------- Data pangan lokal (dari desain) ---------- */
-  const IMGS = {
-  "nasi_putih": "https://lh3.googleusercontent.com/aida/ALJJyrBV-pWWV9sqh_30UuuhUyup2ogP9-4IWaEBTDMp_dju0qm8L2wvSCyiwWGta7nptulRxKYGFYhRaAlv0Mwh62SXFx2NNsr0myaTfKV68gjQIWp4GOPc2Mhssdc7CDhOjOjbwG86nLYpo5BeZbRU5aqjTGZI-mipEvV0WISKr2JVU1w15RR-B1iIXi7BMjJRtM_8elzUryJ-FA1q-Lj2iB6km1nxsutsB4_lefrLilQZ4ZItwMEnBRAyNA",
-  "nasi_merah": "https://lh3.googleusercontent.com/aida/ALJJyrC_-Ns36KvubvpN1iQu8d2rmBV5eMTY055WOexOjHZy5Rieos41Z0St4Paft7v2zBOuJvkM-o3vEk8addoeGX3RI-Vpg-Evxgqa3-RA-aosaMohJEFCmcy52tAA5Ytl_swHyT16TozbGqKp7D15fGMsGUMYhYVZbDSeMr5z91PuJhKF23AWwzc020zAlslDMp76vz2ugrtESjdQ-nL1tCPQ6QbymbBOjgLVW-pbO6Zhs3TiN0Vqa9rCmQ",
-  "ayam_goreng": "https://lh3.googleusercontent.com/aida/ALJJyrBMG-Ls01hrM0vuHZXd48aA-tkSNu0-naWcXxRqjmnmEOotNl8doPWARbdqNUHSTB2Mi4jok8ccCpio914ndKvpTu3TKW3wxGqd9Ke3SN56vEaNVUJTmY5LDH171FBH20sDnR1gAoCjASL76fcIbWFejhAzMyWoMIsluvkH3Zo5KyfVAnGJoq0fFRcLex9YR3urndaBGA-XOTcXypZSh8LZbAD6oApF7AHqaOr3NV44ukot7s5sL9negZQ",
-  "tempe_goreng": "https://lh3.googleusercontent.com/aida/ALJJyrBnLiaJNu75nsncTILhBZvMGxr0etV4MYw9i2HPFOfFTuERfDJ0pVft4z9I4HD-1NMme_nC4mQBHSv4bitqJw-rVBlYXR5G6SlM5ETGQbIIdfNWtxqrKT4qFYw7L5nLeF4C4Mx_96CUMhkNrfPlBZE3pZrxr0pNT9ZKH-q5TLDvo7m3nIfdhqv2h4nEzF6Isi8lL3So6UV_JKxffeOw1hB29XnhkSvy40I00zmXc5b8002470opCNJv78c",
-  "sayur_bayam": "https://lh3.googleusercontent.com/aida/ALJJyrB7n7iwt7jjesQEj_slbZCcUM-Oj8_p97vUYTlKXA2Ycy8VBjkPZscMW-fzZgLnglnSBYEQkDkUPIi3dZms5glcHYHCgfZHoTwlpVc5iWFEn1v7XNeOTZ-g2uOW7YK703gxaa-Y-ZUNoMkIA6Y1y3fbbhA6EXWFKg_UCpMxeU1ZYvb8Y7The1AxbmrXeKcsFs1VdB_pqiib9t1DyVnK3IVvIGXUfT7deMy9XR8Hq8V5xjGiKm8JA1ARlNk",
-  "tumis_kangkung": "https://lh3.googleusercontent.com/aida/ALJJyrBhrS47yclSUEb8Nyl9fTe5lOS1fQGhK8RijV-0rSlzTtqb3ub3egZplGypYV5hBykrEbhvR7Xc1exYwcXZ06n9hM9MwFtGpVo91ouqZjpnbYRTJsSOEgJtmiRf_4m15bXoiNQW-BDNDx75DBX3164nPkiPHqtAVzU4WwIvAFvLP_LlpiJD-f7TsUgf0AQ-B72a7G0NiICNvtDx3A1IPra4NkPVYX2NxYOXd70O9GTXY_UOwXeyxJt17iNbKX0",
-  "pisang": "https://lh3.googleusercontent.com/aida/ALJJyrDUogmMSAO7WE1sl2oHH76q5BQxowTpA77qcFwR1LcSAq1zz-GIiNxHcYfbd7OLJ0mWlpjJHOVwhziBbuP8LTb8t30tdoqRx3QYMMRBGGtE7W31wX28VSdFBTYIDKcsiVH1cFKh6LnaadH39vzpBfArjw2HXZFV7encrn-XHJRiymMR3MPVmARjszysd6GKkuxIt4u9NcyXNVlBDC4HyzUfeWe4yAK6W3p3JFEJtk_gupyiNQ",
-  "es_teh": "https://lh3.googleusercontent.com/aida/ALJJyrBv8sgVoRaTcIAREQLfJdqDvCqBLtYRp7ee7vn11fVjUy6x0gtUsLrcm18KMrk9PlJTMOraL2RgJEi1uMz5vcAjLtkZSs-T5vlBacl75gvQf7tFtYJLYkTCCB_0nDrkOxasCRSBzXgac8334ELgsdTmDUfeNs4c7p2W-DmyQP8t_mhJY6Y684sdSnjtnpxcChnPiT9_t2i_TPtCXsI1SMievCl69SCpMf_y_XNEvRsS6vi-83k"
-};
   const MENU = [
     { id: 'nasi_putih', name: 'Nasi Putih', cat: 'pokok', unit: '1 porsi (150g)', harga: 4000, kcal: 204, karbo: 44, protein: 4.2, lemak: 0.4, serat: 0.6, gula: 0.2, garam: 0.0, tag: '', e: '🍚' },
     { id: 'nasi_merah', name: 'Nasi Merah', cat: 'pokok', unit: '1 porsi (150g)', harga: 5000, kcal: 165, karbo: 35, protein: 3.8, lemak: 1.2, serat: 2.8, gula: 0.3, garam: 0.0, tag: 'Tinggi Serat', e: '🍙' },
@@ -34,7 +24,6 @@
     { id: 'pisang', name: 'Pisang Segar', cat: 'buah', unit: '1 buah sdg', harga: 2500, kcal: 105, karbo: 27, protein: 1.3, lemak: 0.4, serat: 3.1, gula: 14.0, garam: 0.0, tag: '', e: '🍌' },
     { id: 'es_teh', name: 'Es Teh Manis', cat: 'minuman', unit: '1 gelas', harga: 3000, kcal: 110, karbo: 28, protein: 0.0, lemak: 0.0, serat: 0.0, gula: 24.0, garam: 0.0, tag: 'Tinggi Gula', e: '🥤' },
   ];
-  MENU.forEach((m) => { m.img = IMGS[m.id]; });
   const CATS = [['all', 'Semua'], ['pokok', 'Pokok'], ['lauk', 'Lauk'], ['sayur', 'Sayur'], ['buah', 'Buah'], ['minuman', 'Minuman']];
 
   /* ---------- Tantangan ---------- */
@@ -111,9 +100,11 @@
     return d;
   }
   const clampY = (y) => Math.max(14, Math.min(72, y));
-  function energyCurve(t) {
-    const y1 = t.kcal ? 65 - Math.min(45, t.kcal / 14) : 65;
-    const crash = Math.max(0, Math.min(40, t.gula * 0.9 - t.serat * 2.2));
+  function energyCurve(t, water) {
+    const hydration = Math.min(1, water / 4);
+    const y1 = t.kcal ? 65 - Math.min(45, t.kcal / 14) + (1 - hydration) * 8 : 65 - hydration * 6;
+    const dry = t.kcal ? (1 - hydration) * 12 : 0;
+    const crash = Math.max(0, Math.min(40, t.gula * 0.9 - t.serat * 2.2 - water * 1.5 + dry));
     const ys = [65, y1, y1 + crash * 0.35 + 4, y1 + crash * 0.7 + 8, y1 + crash + 12].map(clampY);
     const xs = [15, 78, 142, 206, 270];
     const pts = xs.map((x, i) => [x, Math.round(ys[i])]);
@@ -126,7 +117,7 @@
     base: 'nav-link arcade-press inline-flex items-center justify-center gap-1 min-h-10 px-1 py-1.5 rounded-full border-2 border-ink font-label text-label-sm lg:min-h-11 lg:px-4 lg:py-2 lg:gap-2 lg:text-label-lg lg:arcade-shadow-sm',
     on: ' bg-ink text-on-primary', off: ' bg-surface-container-low text-on-surface',
   };
-  const foodImg = (m, size) => `<img src="${m.img}" alt="" referrerpolicy="no-referrer" loading="lazy" data-emoji="${m.e}" class="${size} rounded object-cover border-2 border-ink shrink-0 bg-surface-container">`;
+  const foodImg = (m, size) => PIX.img(m.id, `${size} rounded border-2 border-ink shrink-0 bg-surface-container-low`);
   const meter = (label, valId, barId, tone) => `
     <div><div class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">${label}</span><span id="${valId}" class="font-mono text-mono-sm tabular-nums"></span></div>
     <div class="h-3 mt-1 rounded-full bg-surface-container-high border border-ink overflow-hidden"><div id="${barId}" class="h-full ${tone}" style="width:0%"></div></div></div>`;
@@ -190,36 +181,41 @@
     }).join('');
   }
 
+  const SEGMENTS = [['pokok', 'Pokok', '#FF6B2C', 33], ['lauk', 'Lauk', '#A83900', 17], ['sayur', 'Sayur', '#3BB55A', 33], ['buah', 'Buah', '#00A6D6', 17]];
+  const WATER_TARGET = 8;
+
+  function donutSvg(r) {
+    let offset = 0;
+    const ring = (rad, color, width, dash, off = 0) => `<circle cx="23" cy="23" r="${rad}" fill="none" stroke="${color}" stroke-width="${width}" pathLength="100" stroke-dasharray="${dash} ${100 - dash}" stroke-dashoffset="${off}"/>`;
+    const arcs = r.total
+      ? SEGMENTS.map(([k, , color]) => {
+          const p = r.pct[k]; if (!p) return '';
+          const len = Math.max(0.5, p - 0.8), svg = ring(14, color, 6.5, len, -offset); offset += p; return svg;
+        }).join('')
+      : ring(14, '#EAE8E2', 6.5, 100);
+    const water = Math.min(100, (state.water / WATER_TARGET) * 100);
+    const label = `Isi piring: pokok ${r.pct.pokok}%, lauk ${r.pct.lauk}%, sayur ${r.pct.sayur}%, buah ${r.pct.buah}%. Air putih ${state.water} dari ${WATER_TARGET} gelas.`;
+    return `<svg viewBox="0 0 46 46" class="w-44 h-44 shrink-0 pop" role="img" aria-label="${label}">
+      <g transform="rotate(-90 23 23)">${ring(20.2, '#EAE8E2', 2.2, 100)}${water ? ring(20.2, '#006685', 2.2, water) : ''}${arcs}
+        <circle cx="23" cy="23" r="10.7" fill="none" stroke="#1B1C19" stroke-width="0.6"/><circle cx="23" cy="23" r="17.3" fill="none" stroke="#1B1C19" stroke-width="0.6"/></g>
+      <text x="23" y="22.5" text-anchor="middle" font-size="8" font-family="JetBrains Mono" font-weight="700" fill="#1B1C19">${r.total}</text>
+      <text x="23" y="28" text-anchor="middle" font-size="3.4" font-family="Nunito" font-weight="700" fill="#594139">PORSI</text></svg>`;
+  }
+
   function vizHtml(r) {
-    const waterTxt = `${state.water} gls`;
-    const items = MENU.filter((m) => state.plate[m.id] > 0).map((m) => `<li class="flex items-center justify-between gap-2 bg-surface-container-low border border-ink rounded px-2.5 py-1.5"><span class="font-body text-body-md">${state.plate[m.id]}x ${m.name}</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${formatRp(m.harga * state.plate[m.id])}</span></li>`).join('');
-    const q = (cls, lab, id, val, valCls) => `<div class="${cls}"><span class="font-label text-label-sm">${lab}</span><span class="font-mono text-mono-md tabular-nums ${valCls}">${val}%</span></div>`;
+    const items = MENU.filter((m) => state.plate[m.id] > 0).map((m) => `<li class="flex items-center justify-between gap-2 bg-surface-container-low border border-ink rounded px-2.5 py-1.5"><span class="flex items-center gap-2 font-body text-body-md">${PIX.img(m.id, 'w-6 h-6 shrink-0')}${state.plate[m.id]}x ${m.name}</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${formatRp(m.harga * state.plate[m.id])}</span></li>`).join('');
+    const legend = SEGMENTS.map(([k, l, color, ideal]) => `<li class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm border-2 border-ink shrink-0" style="background:${color}"></span><span class="font-label text-label-sm flex-1">${l}</span><span class="font-mono text-mono-sm tabular-nums">${r.pct[k]}%</span><span class="font-label text-label-sm text-on-surface-variant w-16 text-right">ideal ${ideal}%</span></li>`).join('');
     return `
-      <div class="grid grid-cols-4 gap-1.5 text-center lg:hidden">
-        <div class="rounded bg-surface-variant border border-ink p-1.5"><span class="font-label text-label-sm text-on-surface-variant block">Pokok</span><span class="font-mono text-mono-sm text-primary tabular-nums">${r.pct.pokok}%</span></div>
-        <div class="rounded bg-secondary-container border border-ink p-1.5"><span class="font-label text-label-sm text-on-secondary-container block">Sayur</span><span class="font-mono text-mono-sm text-secondary tabular-nums">${r.pct.sayur}%</span></div>
-        <div class="rounded bg-surface-container-low border border-ink p-1.5"><span class="font-label text-label-sm block">Lauk</span><span class="font-mono text-mono-sm tabular-nums">${r.pct.lauk}%</span></div>
-        <div class="rounded bg-tertiary-container border border-ink p-1.5"><span class="font-label text-label-sm text-on-tertiary-container block">Buah</span><span class="font-mono text-mono-sm text-on-tertiary-container tabular-nums">${r.pct.buah}%</span></div>
+      <div class="flex flex-col items-center gap-3 sm:flex-row lg:flex-col">
+        ${donutSvg(r)}
+        <ul class="flex flex-col gap-1.5 w-full">${legend}
+          <li class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full border-2 border-ink shrink-0 bg-tertiary"></span><span class="font-label text-label-sm flex-1">Air putih (cincin luar)</span><span class="font-mono text-mono-sm tabular-nums">${state.water}/${WATER_TARGET}</span></li></ul>
       </div>
 
-      <div class="hidden lg:flex items-center gap-gutter-md">
-        <div class="relative w-48 h-48 rounded-full border-2 border-ink bg-surface-container-lowest arcade-shadow-sm grid grid-cols-2 grid-rows-2 overflow-hidden shrink-0" role="img" aria-label="Isi piring: pokok ${r.pct.pokok}%, sayur ${r.pct.sayur}%, lauk ${r.pct.lauk}%, buah ${r.pct.buah}%">
-          ${q('border-r border-b border-ink bg-surface-variant p-2 flex flex-col items-center justify-center text-center text-on-surface-variant', 'POKOK', '', r.pct.pokok, 'text-primary')}
-          ${q('border-b border-ink bg-secondary-container p-2 flex flex-col items-center justify-center text-center text-on-secondary-container', 'SAYUR', '', r.pct.sayur, 'text-secondary')}
-          ${q('border-r border-ink bg-surface-container-low p-2 flex flex-col items-center justify-center text-center', 'LAUK', '', r.pct.lauk, '')}
-          ${q('bg-tertiary-container p-2 flex flex-col items-center justify-center text-center text-on-tertiary-container', 'BUAH', '', r.pct.buah, '')}
-          <div class="absolute inset-0 flex items-center justify-center pointer-events-none"><div class="w-14 h-14 rounded-full bg-surface-container-lowest border-2 border-ink flex items-center justify-center text-center"><span class="font-label text-label-sm leading-tight">ISI<br>PIRING</span></div></div>
-        </div>
-        <div class="flex-1 rounded bg-surface-container-lowest border-2 border-ink p-3 flex flex-col items-center gap-2 text-center">
-          <span class="material-symbols-outlined text-tertiary text-3xl" aria-hidden="true">water_drop</span>
-          <span class="font-mono text-mono-md tabular-nums">${waterTxt}</span>
-          <span class="font-label text-label-sm text-on-surface-variant">Air Putih</span>
-          <button type="button" data-action="water" class="arcade-press min-h-9 px-3 rounded bg-tertiary-container text-on-tertiary-container border-2 border-ink arcade-shadow-sm font-label text-label-sm">+1 Gelas</button>
-        </div>
-      </div>
-
-      <div class="hidden lg:grid grid-cols-2 gap-1.5 font-label text-label-sm text-on-surface-variant">
-        <span>● Pokok: ideal ~33%</span><span>● Sayur: ideal ~33%</span><span>● Lauk: ideal ~17%</span><span>● Buah: ideal ~17%</span>
+      <div class="hidden lg:flex items-center gap-gutter-md rounded bg-surface-container-lowest border-2 border-ink p-3">
+        ${PIX.img('air_putih', 'w-10 h-10')}
+        <div class="flex-1"><span class="font-mono text-mono-md tabular-nums block">${state.water} gelas</span><span class="font-label text-label-sm text-on-surface-variant">Air putih menstabilkan kurva energi</span></div>
+        <button type="button" data-action="water" class="arcade-press min-h-9 px-3 rounded bg-tertiary-container text-on-tertiary-container border-2 border-ink arcade-shadow-sm font-label text-label-sm">+1 Gelas</button>
       </div>
 
       <div class="hidden lg:flex flex-col gap-2"><h3 class="font-title text-title-md">Isi Piringmu Saat Ini</h3>
@@ -232,7 +228,7 @@
   }
 
   function sumHtml(r) {
-    const s = statusOf(r), cv = energyCurve(r.t);
+    const s = statusOf(r), cv = energyCurve(r.t, state.water), cv0 = energyCurve(r.t, 0);
     const grid = [15, 78, 142, 206, 270].map((x) => `<line x1="${x}" y1="10" x2="${x}" y2="75" stroke="#8D7167" stroke-width="1" stroke-dasharray="3 3"/>`).join('');
     const dots = cv.pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 0 ? 4 : 3.5}" fill="${i === 0 ? '#FF6B2C' : '#006685'}" stroke="#1B1C19" stroke-width="2"/>`).join('');
     const labels = ['0j', '1j', '2j', '3j', '4j'].map((l, i) => `<text x="${[10, 72, 136, 200, 260][i]}" y="90" font-size="10" fill="#594139" font-family="JetBrains Mono">${l}</text>`).join('');
@@ -242,13 +238,13 @@
     const macro = (l, v, cls) => `<div class="rounded ${cls} border border-ink p-1.5 text-center"><span class="font-label text-label-sm block">${l}</span><span class="font-mono text-mono-sm tabular-nums">${fmt1(v)}g</span></div>`;
     return `
       <div class="hidden lg:grid grid-cols-2 gap-2">
-        <div class="rounded bg-secondary-container text-on-secondary-container border-2 border-ink p-3"><span class="font-label text-label-sm block">Total Harga</span><span class="font-mono text-mono-lg tabular-nums">${formatRp(r.t.harga)}</span></div>
-        <div class="rounded bg-primary-container text-on-primary-container border-2 border-ink p-3"><span class="font-label text-label-sm block">Total Energi</span><span class="font-mono text-mono-lg tabular-nums">${r.t.kcal} kkal</span></div>
+        <div class="rounded bg-secondary-container text-on-secondary-container border-2 border-ink p-3"><span class="font-label text-label-sm block">Total Harga</span><span class="font-mono text-mono-md tabular-nums">${formatRp(r.t.harga)}</span></div>
+        <div class="rounded bg-primary-container text-on-primary-container border-2 border-ink p-3"><span class="font-label text-label-sm block">Total Energi</span><span class="font-mono text-mono-md tabular-nums">${r.t.kcal} kkal</span></div>
       </div>
       <div class="rounded ${s.tone} border-2 border-ink p-3 flex items-start gap-2.5" aria-live="polite"><span class="material-symbols-outlined text-2xl shrink-0" aria-hidden="true">${s.icon}</span><div><span class="font-body text-title-md block">${s.title}</span><p class="font-body text-body-md">${s.desc}</p></div></div>
       <div class="rounded bg-surface-container-low border-2 border-ink p-3 flex flex-col gap-2">
         <div class="flex items-center justify-between"><span class="font-title text-title-md">Kurva Energi Belajar (0–4 Jam)</span><span class="font-label text-label-sm ${cv.stable ? 'text-tertiary' : 'text-error'}">${r.total ? (cv.stable ? 'Stabil' : 'Rawan Ngantuk') : '-'}</span></div>
-        <svg viewBox="0 0 280 96" class="w-full h-24 overflow-visible" role="img" aria-label="Grafik energi 4 jam">${grid}<line x1="15" y1="75" x2="270" y2="75" stroke="#1B1C19" stroke-width="2"/><path d="${cv.d}" fill="none" stroke="${cv.stable ? '#006685' : '#BA1A1A'}" stroke-width="4" stroke-linecap="round"/>${dots}${labels}</svg>
+        <svg viewBox="0 0 280 96" class="w-full h-24 overflow-visible" role="img" aria-label="Grafik energi 4 jam">${grid}<line x1="15" y1="75" x2="270" y2="75" stroke="#1B1C19" stroke-width="2"/>${state.water > 0 ? `<path d="${cv0.d}" fill="none" stroke="#8D7167" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>` : ''}<path d="${cv.d}" fill="none" stroke="${cv.stable ? '#006685' : '#BA1A1A'}" stroke-width="4" stroke-linecap="round"/>${dots}${labels}</svg><p class="font-label text-label-sm text-on-surface-variant">Air putih: ${state.water} gelas. ${state.water > 0 ? 'Garis putus-putus menunjukkan kurva tanpa air.' : 'Tambah air putih untuk menahan penurunan energi.'}</p>
       </div>
       <div class="rounded bg-surface-container-low border-2 border-ink p-3 flex flex-col gap-2.5">
         <div class="flex items-center justify-between"><span class="font-title text-title-md">Batas Harian GGL</span><span class="font-label text-label-sm text-on-surface-variant">Permenkes RI</span></div>
@@ -475,7 +471,7 @@
 
   /* Rute beranda & tantangan diisi oleh features.js; materi diperluas di sana. */
   const routes = { simulator: renderSimulator, takaran: renderTakaran, materi: renderMateri };
-  const titles = { beranda: 'Beranda', simulator: 'Simulator Piring', takaran: 'Lab Takaran', tantangan: 'Tantangan Piring', materi: 'Materi Gizi' };
+  const titles = { beranda: 'Beranda', game: 'Tangkap Menu', simulator: 'Simulator Piring', takaran: 'Lab Takaran', tantangan: 'Tantangan Piring', materi: 'Materi Gizi' };
   function route() {
     const name = (location.hash || '#beranda').slice(1);
     const key = routes[name] ? name : 'beranda';

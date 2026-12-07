@@ -74,7 +74,9 @@
     input[type=range] { width: 100%; }
     @keyframes pop { 0% { transform: scale(.96); opacity: .5 } 100% { transform: scale(1); opacity: 1 } }
     .pop { animation: pop 220ms cubic-bezier(0.2, 0, 0, 1); }
-    @media (prefers-reduced-motion: reduce) { .pop { animation: none; } .arcade-press { transition: none; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+    .bob { animation: bob 1.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .bob { animation: none; } .pop { animation: none; } .arcade-press { transition: none; } }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body">
@@ -101,11 +103,12 @@
         </div>
       </div>
 
-      <nav aria-label="Menu utama" class="grid grid-cols-5 gap-1 lg:flex lg:flex-wrap lg:items-center lg:gap-gutter-sm">
+      <nav aria-label="Menu utama" class="grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:flex lg:flex-wrap lg:items-center lg:gap-gutter-sm">
         <a href="#beranda" data-route="beranda" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">home</span><span>Beranda</span></a>
         <a href="#simulator" data-route="simulator" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">pie_chart</span><span class="lg:hidden">Simulator</span><span class="hidden lg:inline">Simulator Piring</span></a>
         <a href="#takaran" data-route="takaran" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">tune</span><span class="lg:hidden">Takaran</span><span class="hidden lg:inline">Lab Takaran</span></a>
         <a href="#tantangan" data-route="tantangan" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">emoji_events</span><span class="lg:hidden">Tantangan</span><span class="hidden lg:inline">Mode Tantangan</span></a>
+        <a href="#game" data-route="game" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">sports_esports</span><span class="lg:hidden">Game</span><span class="hidden lg:inline">Tangkap Menu</span></a>
         <a href="#materi" data-route="materi" class="nav-link"><span class="material-symbols-outlined hidden lg:inline text-lg" aria-hidden="true">menu_book</span><span class="lg:hidden">Materi</span><span class="hidden lg:inline">Materi Gizi</span></a>
       </nav>
     </header>
@@ -118,7 +121,9 @@
   </div>
 
   <noscript><p style="padding:16px">NutriBites membutuhkan JavaScript untuk berjalan.</p></noscript>
+  <script src="pixel.js"></script>
   <script src="app.js"></script>
+  <script src="game.js"></script>
   <script src="features.js"></script>
 </body>
 </html>

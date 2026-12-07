@@ -1,7 +1,7 @@
 /* NutriBites: Beranda, Tantangan drag-and-drop, Materi tambahan + Kuis. Dimuat setelah app.js. */
 (() => {
   'use strict';
-  const NB = window.NB; if (!NB) return;
+  const NB = window.NB, PIX = window.PIX; if (!NB || !PIX) return;
   const { $, MENU, CHALLENGES, calc, persisted, store, formatRp, panel, routes } = NB;
   const btn = 'arcade-press inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded border-2 border-ink arcade-shadow-sm font-label text-label-lg';
   const G = { id: null, plate: {}, water: 0, armed: false };
@@ -16,10 +16,11 @@
   ];
   routes.beranda = () => {
     const cards = [
-      ['simulator', 'pie_chart', 'Simulator Piring', 'Susun piring dan lihat skor gizi naik dari 0.', 'bg-secondary-container'],
-      ['takaran', 'tune', 'Lab Takaran', 'Geser slider gula, garam, lemak, dan cairan.', 'bg-tertiary-container'],
-      ['tantangan', 'emoji_events', 'Tantangan Piring', 'Seret makanan ke piring untuk menyelesaikan misi.', 'bg-primary-container'],
-      ['materi', 'menu_book', 'Materi dan Kuis', 'Pelajari gizi, lalu uji dengan kuis.', 'bg-surface-variant'],
+      ['simulator', ['nasi_putih', 'sayur_bayam', 'pisang'], 'Simulator Piring', 'Susun piring dan lihat diagram bundar gizi naik dari 0.', 'bg-secondary-container'],
+      ['takaran', ['air_putih', 'es_teh', 'permen'], 'Lab Takaran', 'Geser slider gula, garam, lemak, dan cairan.', 'bg-tertiary-container'],
+      ['tantangan', ['ayam_goreng', 'tempe_goreng', 'tumis_kangkung'], 'Tantangan Piring', 'Seret makanan ke piring untuk menyelesaikan misi.', 'bg-primary-container'],
+      ['game', ['donat', 'pisang', 'mie_instan'], 'Tangkap Menu', 'Game 30 detik: tangkap menu bergizi, hindari jajanan.', 'bg-secondary-container'],
+      ['materi', ['ikan', 'ubi_jalar', 'kacang_hijau'], 'Materi dan Kuis', 'Pelajari gizi, lalu uji dengan kuis.', 'bg-surface-variant'],
     ];
     const done = CHALLENGES.filter((c) => persisted.done[c.id]).length;
     $('view').innerHTML = `
@@ -27,14 +28,15 @@
         <span class="font-label text-label-sm">SELAMAT DATANG</span>
         <h2 class="font-display text-display-lg-mobile lg:text-display-lg">Makan seimbang, mulai dari piringmu.</h2>
         <p class="font-body text-body-lg lg:max-w-2xl">NutriBites mengajak remaja mengenal gizi seimbang dan pangan lokal lewat simulasi, tantangan, dan kuis.</p>
+        <div class="flex flex-wrap gap-2" aria-hidden="true">${['nasi_merah', 'ayam_goreng', 'tempe_goreng', 'sayur_bayam', 'pisang', 'ikan', 'ubi_jalar', 'air_putih'].map((id, i) => `<span class="rounded border-2 border-ink bg-surface-container-lowest p-1 arcade-shadow-sm">${PIX.img(id, 'w-10 h-10 bob" style="animation-delay:' + i * 0.15 + 's;image-rendering:pixelated')}</span>`).join('')}</div>
         <a href="#simulator" class="${btn} self-start bg-ink text-on-primary">Mulai dari Simulator</a>
       </section>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-gutter-lg">${cards.map(([r, ic, t, d, bg]) => `
-        <a href="#${r}" class="arcade-press ${panel} ${bg} flex flex-col gap-2"><span class="material-symbols-outlined text-3xl" aria-hidden="true">${ic}</span><h3 class="font-title text-title-lg">${t}</h3><p class="font-body text-body-md">${d}</p></a>`).join('')}</div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-gutter-lg">${cards.map(([r, ic, t, d, bg]) => `
+        <a href="#${r}" class="arcade-press ${panel} ${bg} flex flex-col gap-2"><span class="flex gap-1.5" aria-hidden="true">${ic.map((s, i) => PIX.img(s, 'w-10 h-10 bob" style="animation-delay:' + i * 0.25 + 's;image-rendering:pixelated')).join('')}</span><h3 class="font-title text-title-lg">${t}</h3><p class="font-body text-body-md">${d}</p></a>`).join('')}</div>
       <div class="grid gap-3 lg:grid-cols-2 lg:gap-gutter-lg">
         <section class="${panel} flex flex-col gap-2"><span class="font-label text-label-sm text-secondary">TIPS HARI INI</span><p class="font-body text-body-lg">${TIPS[new Date().getDate() % TIPS.length]}</p></section>
         <section class="${panel} flex flex-col gap-2"><span class="font-label text-label-sm text-tertiary">PROGRESMU</span>
-          <p class="font-mono text-mono-md">Tantangan: ${done}/${CHALLENGES.length} selesai</p><p class="font-mono text-mono-md">Skor kuis terbaik: ${persisted.quiz == null ? '-' : persisted.quiz + '/' + QUIZ.length}</p></section>
+          <p class="font-mono text-mono-md">Tantangan: ${done}/${CHALLENGES.length} selesai</p><p class="font-mono text-mono-md">Skor kuis terbaik: ${persisted.quiz == null ? '-' : persisted.quiz + '/' + QUIZ.length}</p><p class="font-mono text-mono-md">Rekor game: ${persisted.game == null ? '-' : persisted.game + ' poin'}</p></section>
       </div>`;
   };
 
@@ -61,10 +63,10 @@
     const r = calc(G.plate, G.water);
     const won = r.total > 0 && ch.rules.every((ru) => ru.ok(r.t, G.plate, G.water));
     if (won && !persisted.done[ch.id]) { persisted.done[ch.id] = true; store.save(persisted); $('g-missions').innerHTML = missionsHtml(); $('g-count').textContent = `${CHALLENGES.filter((c) => persisted.done[c.id]).length}/${CHALLENGES.length} selesai`; }
-    const tray = MENU.map((m) => `<div data-drag="${m.id}" role="button" tabindex="0" aria-label="Tambah ${m.name}" class="touch-none select-none cursor-grab arcade-press rounded border-2 border-ink bg-surface-container-low p-2 text-center flex flex-col items-center"><span class="text-3xl" aria-hidden="true">${m.e}</span><span class="font-label text-label-sm leading-tight">${m.name}</span><span class="font-mono text-mono-sm text-on-surface-variant">${formatRp(m.harga)}</span></div>`).join('')
-      + `<div data-drag="water" role="button" tabindex="0" aria-label="Tambah air putih" class="touch-none select-none cursor-grab arcade-press rounded border-2 border-ink bg-tertiary-container p-2 text-center flex flex-col items-center"><span class="text-3xl" aria-hidden="true">💧</span><span class="font-label text-label-sm leading-tight">Air Putih</span><span class="font-mono text-mono-sm">gratis</span></div>`;
-    const chips = MENU.filter((m) => G.plate[m.id] > 0).map((m) => `<button type="button" data-g="del" data-id="${m.id}" aria-label="Kurangi ${m.name}" class="arcade-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border-2 border-ink bg-surface-container-lowest font-body text-body-md"><span aria-hidden="true">${m.e}</span>${G.plate[m.id]}x ${m.name}<span class="material-symbols-outlined text-base" aria-hidden="true">close</span></button>`).join('')
-      + (G.water > 0 ? `<button type="button" data-g="del" data-id="water" aria-label="Kurangi air putih" class="arcade-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border-2 border-ink bg-tertiary-container font-body text-body-md"><span aria-hidden="true">💧</span>${G.water}x Air<span class="material-symbols-outlined text-base" aria-hidden="true">close</span></button>` : '');
+    const tray = MENU.map((m) => `<div data-drag="${m.id}" role="button" tabindex="0" aria-label="Tambah ${m.name}" class="touch-none select-none cursor-grab arcade-press rounded border-2 border-ink bg-surface-container-low p-2 text-center flex flex-col items-center">${PIX.img(m.id, 'w-10 h-10')}<span class="font-label text-label-sm leading-tight">${m.name}</span><span class="font-mono text-mono-sm text-on-surface-variant">${formatRp(m.harga)}</span></div>`).join('')
+      + `<div data-drag="water" role="button" tabindex="0" aria-label="Tambah air putih" class="touch-none select-none cursor-grab arcade-press rounded border-2 border-ink bg-tertiary-container p-2 text-center flex flex-col items-center">${PIX.img('air_putih', 'w-10 h-10')}<span class="font-label text-label-sm leading-tight">Air Putih</span><span class="font-mono text-mono-sm">gratis</span></div>`;
+    const chips = MENU.filter((m) => G.plate[m.id] > 0).map((m) => `<button type="button" data-g="del" data-id="${m.id}" aria-label="Kurangi ${m.name}" class="arcade-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border-2 border-ink bg-surface-container-lowest font-body text-body-md">${PIX.img(m.id, 'w-6 h-6')}${G.plate[m.id]}x ${m.name}<span class="material-symbols-outlined text-base" aria-hidden="true">close</span></button>`).join('')
+      + (G.water > 0 ? `<button type="button" data-g="del" data-id="water" aria-label="Kurangi air putih" class="arcade-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border-2 border-ink bg-tertiary-container font-body text-body-md">${PIX.img('air_putih', 'w-6 h-6')}${G.water}x Air<span class="material-symbols-outlined text-base" aria-hidden="true">close</span></button>` : '');
     area.innerHTML = `
       <section class="${panel} ${won ? 'bg-secondary-container' : ''} flex flex-col gap-2.5 pop" aria-live="polite">
         <div class="flex items-center justify-between gap-2"><h2 class="font-headline text-title-lg lg:text-headline-md">${won ? 'Tantangan Berhasil!' : ch.title}</h2>
@@ -129,6 +131,7 @@
     ['Ubi jalar', 'Karbohidrat kompleks berserat; bisa menjadi pengganti sebagian nasi.'],
     ['Kacang hijau', 'Sumber protein nabati dan serat; cocok diolah menjadi bubur atau tumisan.'],
   ];
+  const FOOD_SPRITES = ['tempe_goreng', 'sayur_bayam', 'pisang', 'ikan', 'ubi_jalar', 'kacang_hijau'];
   const QUIZ = [
     ['Batas konsumsi gula tambahan per hari menurut anjuran G4-G1-L5?', ['2 sendok makan', '4 sendok makan (50 g)', '8 sendok makan', 'Tidak ada batas'], 1, 'Gula maksimal 4 sdm atau sekitar 50 g per hari.'],
     ['Batas garam per hari?', ['1 sendok teh (5 g)', '1 sendok makan', '3 sendok teh', 'Sebanyak selera'], 0, 'Garam maksimal 1 sdt atau 5 g per hari.'],
@@ -161,7 +164,7 @@
     $('view').insertAdjacentHTML('beforeend', `
       <section aria-label="Pangan Lokal Bergizi" class="${panel} flex flex-col gap-3"><span class="font-label text-label-sm text-secondary">MODUL 5 • PANGAN LOKAL BERGIZI</span><h2 class="font-headline text-headline-md">Kenali Pangan Lokal</h2>
         <p class="font-body text-body-md text-on-surface-variant">Ketuk nama pangan untuk melihat manfaat utamanya.</p>
-        <div class="grid gap-2 lg:grid-cols-2">${FOODS.map(([n, d]) => `<details class="rounded border-2 border-ink bg-surface-container-low p-3"><summary class="font-title text-title-md cursor-pointer">${n}</summary><p class="font-body text-body-md text-on-surface-variant mt-1.5">${d}</p></details>`).join('')}</div></section>
+        <div class="grid gap-2 lg:grid-cols-2">${FOODS.map(([n, d], i) => `<details class="rounded border-2 border-ink bg-surface-container-low p-3"><summary class="font-title text-title-md cursor-pointer flex items-center gap-2 list-none">${PIX.img(FOOD_SPRITES[i], 'w-9 h-9 shrink-0')}${n}</summary><p class="font-body text-body-md text-on-surface-variant mt-1.5">${d}</p></details>`).join('')}</div></section>
       <section aria-label="Kuis" class="${panel} flex flex-col gap-3"><span class="font-label text-label-sm text-error">MODUL 6 • KUIS CEPAT</span><h2 class="font-headline text-headline-md">Uji Pemahamanmu</h2><div id="quiz" class="flex flex-col gap-3"></div></section>`);
     Q.i = 0; Q.score = 0; Q.pick = null; renderQuiz();
   };
